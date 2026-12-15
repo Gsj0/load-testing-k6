@@ -85,5 +85,7 @@ k6 run scenarios/load.js     # p95 will cross 300ms and the run fails
 
 ## Links
 
+- X post: https://x.com/usifZcs/status/2132808188860752349
+- Write-up: https://dev.to/usifz/300-virtual-users-did-not-break-it-and-that-is-the-honest-result-3pp1
 - Repository: https://github.com/Gsj0/load-testing-k6
 - Tags: #QA #PerformanceTesting #k6 #LoadTesting
