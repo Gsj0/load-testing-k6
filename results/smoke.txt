@@ -1,0 +1,47 @@
+     █ health
+
+       ✓ health returns 200
+       ✓ health says ok
+
+     █ read a page of products
+
+       ✓ list returns 200
+       ✓ list has 5 products
+       ✓ list echoes the limit
+       ✓ list total is a number
+
+     █ read one product
+
+       ✓ product returns 200
+       ✓ product id matches the request
+       ✓ product has a positive price
+
+     █ a missing product is a 404, not a 500
+
+       ✓ missing product returns 404
+
+     █ place an order
+
+       ✓ order returns 201
+       ✓ order has an id
+
+     █ an order without a product is rejected
+
+       ✓ empty order returns 422
+
+   ✓ checks.........................: 100.00% 130 out of 130
+     data_received..................: 17 kB   41 kB/s
+     data_sent......................: 6.7 kB  16 kB/s
+     group_duration.................: avg=6.87ms  min=5.41ms  med=6.87ms  max=8.53ms   p(90)=8.05ms  p(95)=8.2ms  
+     http_req_blocked...............: avg=5.52µs  min=2.42µs  med=2.86µs  max=154.79µs p(90)=3.43µs  p(95)=4.35µs 
+     http_req_connecting............: avg=1.68µs  min=0s      med=0s      max=101.37µs p(90)=0s      p(95)=0s     
+     http_req_duration..............: avg=6.75ms  min=5.33ms  med=6.72ms  max=8.4ms    p(90)=7.92ms  p(95)=8.11ms 
+       { expected_response:true }...: avg=6.75ms  min=5.33ms  med=6.72ms  max=8.4ms    p(90)=7.92ms  p(95)=8.11ms 
+   ✓ http_req_failed................: 0.00%   0 out of 60
+     http_req_receiving.............: avg=59.78µs min=22.53µs med=64.22µs max=276.28µs p(90)=79.33µs p(95)=90.98µs
+     http_req_sending...............: avg=11.31µs min=6.26µs  med=8.45µs  max=62.05µs  p(90)=15.28µs p(95)=19.18µs
+     http_req_tls_handshaking.......: avg=0s      min=0s      med=0s      max=0s       p(90)=0s      p(95)=0s     
+     http_req_waiting...............: avg=6.68ms  min=5.29ms  med=6.65ms  max=8.36ms   p(90)=7.87ms  p(95)=8.03ms 
+     http_reqs......................: 60      144.993014/s
+     iteration_duration.............: avg=41.35ms min=37.32ms med=41.24ms max=46.27ms  p(90)=43.4ms  p(95)=44.84ms
+     iterations.....................: 10      24.165502/s
