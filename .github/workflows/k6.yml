@@ -1,0 +1,51 @@
+name: Load tests (k6)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  k6:
+    name: Smoke and load against the practice API
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Start the practice API
+        run: |
+          python3 mock-api/server.py --port 8081 > /tmp/mock.log 2>&1 &
+          echo "server_pid=$!" >> "$GITHUB_ENV"
+          for i in $(seq 1 20); do
+            if curl -sf http://127.0.0.1:8081/health > /dev/null; then
+              echo "practice API is up"
+              break
+            fi
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:8081/health > /dev/null || (cat /tmp/mock.log && exit 1)
+
+      - name: Smoke
+        run: k6 run scenarios/smoke.js --summary-export results/ci-smoke-summary.json
+
+      - name: Load
+        run: k6 run scenarios/load.js --summary-export results/ci-load-summary.json
+
+      - name: Stop the practice API
+        if: always()
+        run: kill "$server_pid" || true
+
+      - name: Upload the summaries
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-summaries
+          path: results/ci-*.json
+          retention-days: 14
