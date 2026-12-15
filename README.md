@@ -82,3 +82,10 @@ k6 run scenarios/load.js     # p95 will cross 300ms and the run fails
 - `lib/config.js` holds the base URL and the request mix, so the four scenarios do not each re-declare the target.
 - The mock API sets `disable_nagle_algorithm`, without which the delayed-ACK dance added about 40 ms to every local request and the latency numbers were measuring TCP behaviour rather than the server.
 - No soak test here. A soak needs hours and a stable target, and a four-minute version would only pretend.
+
+## Links
+
+- Repository: https://github.com/Gsj0/load-testing-k6
+- More writing: https://dev.to/usifz
+- X: https://x.com/usifZcs
+- Tags: #QA #PerformanceTesting #k6 #LoadTesting
