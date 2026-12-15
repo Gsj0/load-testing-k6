@@ -86,6 +86,4 @@ k6 run scenarios/load.js     # p95 will cross 300ms and the run fails
 ## Links
 
 - Repository: https://github.com/Gsj0/load-testing-k6
-- More writing: https://dev.to/usifz
-- X: https://x.com/usifZcs
 - Tags: #QA #PerformanceTesting #k6 #LoadTesting
