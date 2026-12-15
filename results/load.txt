@@ -1,0 +1,23 @@
+     ✓ list returns 200
+     ✓ list has 10 products
+     ✓ product returns 200
+     ✓ product has a price
+     ✓ order returns 201
+
+   ✓ checks.........................: 100.00% 2734 out of 2734
+     data_received..................: 973 kB  21 kB/s
+     data_sent......................: 145 kB  3.2 kB/s
+     http_req_blocked...............: avg=9.02µs  min=2.09µs  med=5.14µs  max=745.6µs  p(90)=8.22µs  p(95)=9.54µs  
+     http_req_connecting............: avg=1.9µs   min=0s      med=0s      max=533.64µs p(90)=0s      p(95)=0s      
+   ✓ http_req_duration..............: avg=7.09ms  min=5.36ms  med=7.1ms   max=15.26ms  p(90)=8.27ms  p(95)=8.41ms  
+       { expected_response:true }...: avg=7.09ms  min=5.36ms  med=7.1ms   max=15.26ms  p(90)=8.27ms  p(95)=8.41ms  
+   ✓ http_req_failed................: 0.00%   0 out of 1438
+     http_req_receiving.............: avg=67.4µs  min=20.49µs med=63.64µs max=460.21µs p(90)=100.3µs p(95)=110.39µs
+     http_req_sending...............: avg=17.51µs min=6.44µs  med=14.36µs max=903.4µs  p(90)=22.45µs p(95)=26.55µs 
+     http_req_tls_handshaking.......: avg=0s      min=0s      med=0s      max=0s       p(90)=0s      p(95)=0s      
+     http_req_waiting...............: avg=7ms     min=5.29ms  med=7.02ms  max=15.1ms   p(90)=8.17ms  p(95)=8.32ms  
+     http_reqs......................: 1438    31.628748/s
+     iteration_duration.............: avg=1.01s   min=1.01s   med=1.01s   max=1.02s    p(90)=1.02s   p(95)=1.02s   
+     iterations.....................: 648     14.252732/s
+     vus............................: 2       min=1            max=20
+     vus_max........................: 20      min=20           max=20
